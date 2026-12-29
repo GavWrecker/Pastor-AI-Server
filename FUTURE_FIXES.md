@@ -96,6 +96,58 @@ The current README is mostly install and restart commands. A later update should
 
 **Do not do this yet.** This is a saved idea only.
 
+### 3. Delete unused files and simplify the codebase
+
+- **Status:** open, not started
+- **Added:** 2026-12-29
+- **Area:** whole codebase
+- **Idea:** Clear out files that are no longer used, including Docker-related files and other unused leftovers, so the codebase is simpler.
+
+**Why this is on the list**
+
+The repo still contains older deploy files, starter leftovers, and unused packages. Those extras make the project harder to learn and easier to misunderstand.
+
+**Important caution before any deletion**
+
+Lesson 2 described some files as “ignore for now” or “older path.” That is not the same as proven unused. Current RunPod production uses `install.sh` and `start.sh`. The Docker files are still documented in `backend/app/DEPLOY_PRODUCTION.md`. A later cleanup must confirm each file is unused before deleting it.
+
+**Likely cleanup candidates to review later**
+
+| Path | Why it is on the review list |
+|---|---|
+| `backend/app/docker-compose.yml` | Older Docker deploy path; still names the Llama 3.1 8B model |
+| `backend/app/Dockerfile` | Used by that Docker path |
+| `backend/app/nginx/` | Used by that Docker path |
+| `backend/app/DEPLOY_PRODUCTION.md` | Human docs for that Docker path |
+| `backend/app/.env.production.example` | Example settings for that Docker path |
+| `backend/app/.dockerignore` | Docker build helper |
+| `docker-compose.christianai.yml` | Optional vLLM-only Compose file; `install.sh` does not use it |
+| `frontend/README.md` | Still the Flutter starter README |
+| `frontend/test/widget_test.dart` | Stale starter test that no longer matches the current UI |
+| `frontend/android/`, `ios/`, `linux/`, `macos/`, `windows/` | Flutter platform scaffolding; current product is served as web |
+| `backend/app/requirements.txt` entry `langchain-chroma` | Old Chroma package; runtime search uses Qdrant |
+| `frontend/pubspec.yaml` entry `scroll_to_index` | Listed as a dependency, but not imported in `frontend/lib/` |
+| `backend/app/ingest_qdrant.py` commented Chroma block | Dead commented code inside a script that is still used |
+
+**Do not treat these as unused without a later check**
+
+| Path | Why it may still be needed |
+|---|---|
+| `install.sh`, `start.sh`, `apply-tokens.sh`, `ingest_sermons.sh` | Current RunPod production path |
+| `backend/app/ingest_qdrant.py` | Still called by `ingest_sermons.sh` |
+| `frontend/build/web/` | Generated site that Django serves |
+| `frontend/web/` | Browser shell for the Flutter web app |
+| `backend/app/pastor_ai/`, `backend/app/core/` | Live server code |
+
+**What “done” would mean later**
+
+- Confirm which files and packages are unused.
+- Delete only the confirmed leftovers.
+- Keep any older deploy path that is still intentionally supported, or document that it was removed.
+- Leave the repo easier to read: current production files stay, unused extras go.
+
+**Do not do this yet.** This is a saved idea only.
+
 ## Done
 
 None yet.
