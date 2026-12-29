@@ -41,6 +41,61 @@ The product people see is **Nordin's AI**. The code still uses several older or 
 
 **Do not do this yet.** This is a saved idea only.
 
+### 2. Update README.md to match the current codebase
+
+- **Status:** open, not started
+- **Added:** 2026-12-29
+- **Area:** documentation, especially `README.md`
+- **Idea:** Update `README.md` to the actual LLM being used and everything else that is new or changed in the codebase.
+
+**Why this is on the list**
+
+The root README is the first file a person or agent reads. If it is incomplete or mixed with older setup details, later work starts from the wrong picture.
+
+**What the root README currently says about the LLM**
+
+`README.md` already names the production model as:
+
+- base: `Qwen/Qwen2.5-14B-Instruct-AWQ`
+- LoRA: `apophaticai/qwen2.5-14b-christianai-v1`
+- served name: `christianai`
+
+That matches `install.sh`, `config.env.example`, and `docker-compose.christianai.yml`. A later README rewrite should keep that production model clear, and also say when a different model is used.
+
+**Older LLM names still present elsewhere**
+
+These are not the current production default, but they can confuse anyone reading the repo:
+
+| File | Older or leftover LLM mention |
+|---|---|
+| `backend/app/docker-compose.yml` | `RedHatAI/Meta-Llama-3.1-8B-Instruct-quantized.w4a16` |
+| `start.sh` line 35 | default `VLLM_MODEL` is still the Llama 3.1 8B id, even though later lines prefer Qwen + LoRA when the LoRA files exist |
+| `backend/app/ingest_qdrant.py` | comment about “Llama 3.2 3B” |
+| `backend/app/.env.production.example` | sets `VLLM_URL`, but does not name the production Qwen + LoRA model |
+
+**What the root README does not yet explain well**
+
+The current README is mostly install and restart commands. A later update should also document the current app, including:
+
+- user-facing product name **Nordin's AI**
+- Flutter chat, sermon source links, prayer form, and login screens
+- mock auth and mock prayer defaults (`USE_MOCK_AUTH`, `USE_MOCK_PRAYER`)
+- backend APIs such as `/api/chat/`, `/api/prayer-requests/`, and ingested-document routes
+- Django admin upload/ingestion, which is separate from `ingest_sermons.sh`
+- privacy and topic checks: PII redaction and the scope gate
+- PostgreSQL chat history and prayer storage
+- two deploy paths: RunPod native scripts vs older Docker Compose
+- leftover docs, especially `frontend/README.md`, which is still the Flutter starter text
+
+**What “done” would mean later**
+
+- `README.md` names the real production LLM and how it is served.
+- `README.md` describes the current frontend, backend, data stores, and ingest paths.
+- Other docs that still describe old models or starter-project text are updated or clearly marked as older paths.
+- A new reader can tell which setup is current production.
+
+**Do not do this yet.** This is a saved idea only.
+
 ## Done
 
 None yet.
