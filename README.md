@@ -59,6 +59,8 @@ bash /workspace/pastor-ai/ingest_sermons.sh
 
 See [RUNPOD.md](RUNPOD.md) for troubleshooting (ghost VRAM, ports, tokens).
 
+Saved ideas for later work live in [FUTURE_FIXES.md](FUTURE_FIXES.md). Those items are notes only until someone chooses to implement them.
+
 
 ## Frontend (Flutter)
 
