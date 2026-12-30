@@ -189,8 +189,10 @@ The Stop button currently updates the screen without cancelling the real `/api/c
 
 **What happens today**
 
-- Mock login accepts a typed email and password, invents a fake token, and shows the person as signed in. Django has no `/api/auth/` routes. The login screen says “Sign in to save your chat history across devices,” but chat history is not synced from the server.
-- The only mock-auth warning is on the profile sheet after sign-in: “Demo mode: auth is mocked until Django endpoints are ready.”
+- Mock login and mock register accept typed details, invent a fake token, and show the person as signed in. Django has no `/api/auth/` routes, including no `/api/auth/register/`.
+- Creating an account does not create a Django user. The name, email, and password are not stored as a real backend account.
+- The login screen says “Sign in to save your chat history across devices,” but chat history is not synced from the server.
+- The only mock-auth warning is on the profile sheet after sign-in: “Demo mode: auth is mocked until Django endpoints are ready.” The register and login forms do not show that warning before submit.
 - Mock prayer waits briefly, then shows “Your prayer request has been received. Our prayer team will be lifting you up.” The prayer is not saved. The real route `POST /api/prayer-requests/` exists, but the default frontend build does not call it.
 - Chat is not mocked. Real questions still go to `/api/chat/`.
 
@@ -199,6 +201,39 @@ The Stop button currently updates the screen without cancelling the real `/api/c
 - A public client never sees a success message for login or prayer unless the real backend succeeded.
 - Mock mode is either removed, or limited to local development and clearly labeled before the person submits.
 - Production builds call the real prayer API, and login is either fully implemented or not presented as a real account sign-in.
+
+**Do not do this yet.** This is a saved idea only.
+
+### 6. Create real backend accounts and save chat history to them
+
+- **Status:** open, not started
+- **Added:** 2026-12-29
+- **Area:** frontend auth, backend auth, and chat history
+- **Idea:** When someone creates an account, actually create that account in the backend, and save and reload their chats as that person’s history.
+
+**Why this is on the list**
+
+The register and login screens look like real accounts. Today they are not. Chat saving and account identity are also disconnected.
+
+**What happens today**
+
+- `RegisterScreen` calls mock register. The backend never receives the new account.
+- The browser can remember the fake signed-in look after refresh. That is not a backend account.
+- Real chat questions are saved in Django as `ChatMessage` rows. Those rows are keyed by `session_id` only. `ChatMessage` has no user field.
+- Guest chats and signed-in chats are stored the same way. Creating an account does not attach old or new chats to that person.
+- After a signed-in chat, the frontend may save the current `sessionId` in the browser for that fake user id. It does not download old messages.
+- The on-screen chat list lives only in website memory. Refreshing the page clears the visible bubbles.
+- The backend uses saved `ChatMessage` rows as hidden memory for the next answer in the same `session_id`. It does not send that history back to the website.
+- The sidebar still says chat history will appear once backend sync is connected.
+
+**What “done” would mean later**
+
+- Register, login, logout, and session restore talk to real backend auth routes.
+- A created account exists in the backend, with the password stored safely.
+- Chat messages are tied to the signed-in user, not only to a browser `session_id`.
+- After login or refresh, the website can reload that person’s saved chats.
+- Guest use can stay available, but guest history and account history are clearly different.
+- Screen text no longer promises saved account history until that history actually works.
 
 **Do not do this yet.** This is a saved idea only.
 
