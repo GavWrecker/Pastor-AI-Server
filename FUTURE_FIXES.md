@@ -148,6 +148,60 @@ Lesson 2 described some files as “ignore for now” or “older path.” That 
 
 **Do not do this yet.** This is a saved idea only.
 
+### 4. Make Stop fully cancel the in-flight chat answer
+
+- **Status:** open, not started
+- **Added:** 2026-12-29
+- **Area:** frontend chat, and backend chat history if a stopped request can still finish
+- **Idea:** Add a proper Stop that fully closes the client for that answer, and do not leave a stopped or unwanted answer in Django chat history.
+
+**Why this is on the list**
+
+The Stop button currently updates the screen without cancelling the real `/api/chat/` request.
+
+**What happens today**
+
+1. `_submitMessage` creates `_activeClient`, but the real request goes through `ApiService` / `ApiClient`, which use a different HTTP client.
+2. Stop closes only `_activeClient` and shows `_Response cancelled by user._` on the screen.
+3. Django still finishes the original request: search, model answer, and saving a `ChatMessage`.
+4. When the real answer returns, the frontend sees `_activeClient == null` and does not show that answer.
+5. The cancelled message itself is only on the screen. Django does not save the text “Response cancelled by user.” It can still save the real answer the person tried to stop.
+
+**What “done” would mean later**
+
+- Stop closes the same client that sent that chat request.
+- The in-flight answer does not continue as if the person were still waiting.
+- Django history does not keep an answer the person stopped.
+- The screen and the saved history stay consistent.
+
+**Do not do this yet.** This is a saved idea only.
+
+### 5. Stop showing success for mock login and mock prayer
+
+- **Status:** open, not started
+- **Added:** 2026-12-29
+- **Area:** frontend auth and prayer form
+- **Idea:** Clients should not be told that login or a prayer request succeeded when the real backend work did not happen.
+
+**Why this is on the list**
+
+`USE_MOCK_AUTH` and `USE_MOCK_PRAYER` both default to `true`. The committed production web build in `frontend/build/web/main.dart.js` still contains the mock login and mock prayer paths.
+
+**What happens today**
+
+- Mock login accepts a typed email and password, invents a fake token, and shows the person as signed in. Django has no `/api/auth/` routes. The login screen says “Sign in to save your chat history across devices,” but chat history is not synced from the server.
+- The only mock-auth warning is on the profile sheet after sign-in: “Demo mode: auth is mocked until Django endpoints are ready.”
+- Mock prayer waits briefly, then shows “Your prayer request has been received. Our prayer team will be lifting you up.” The prayer is not saved. The real route `POST /api/prayer-requests/` exists, but the default frontend build does not call it.
+- Chat is not mocked. Real questions still go to `/api/chat/`.
+
+**What “done” would mean later**
+
+- A public client never sees a success message for login or prayer unless the real backend succeeded.
+- Mock mode is either removed, or limited to local development and clearly labeled before the person submits.
+- Production builds call the real prayer API, and login is either fully implemented or not presented as a real account sign-in.
+
+**Do not do this yet.** This is a saved idea only.
+
 ## Done
 
 None yet.
